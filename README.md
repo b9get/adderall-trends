@@ -1,30 +1,38 @@
-# Medicaid Stimulant Prescribing, 2018-2025
+Medicaid stimulant prescribing, 2018–2025
+Did Medicaid stimulant prescriptions (Adderall, methylphenidate and related ADHD drugs) really rise after 2020, or did they just track the number of people enrolled in Medicaid? This project uses eight years of CMS State Drug Utilization Data and two control drug classes, SSRIs and statins, to separate the two.
 
-CMS State Drug Utilization Data, 8 years, compared against control drug
-classes to separate prescribing shifts from enrollment effects.
+Short answer
+Most of the 2020–2023 rise is shared with the control drugs, so most of it looks like enrollment, not a change in prescribing. Not all of it: stimulants rose a few points more than the controls at the peak, and they stayed elevated after enrollment fell while the controls dropped. The data here can't say why.
 
-## Finding
-Raw stimulant counts rose sharply during Quarter 1 of 2023 and fell quickly after. Indexing
-against SSRIs and statins shows all three classes share this peak, which
-tracks with the Medicaid continuous-enrollment period (Mar 2020 - Mar 2023) and
-subsequent unwinding. Thus, the rise can be concluded to be caused by an increase in enrollment, not necessarily an increase in perscription.
+Data
+Source: CMS State Drug Utilization Data (SDUD), one file per year, 2018–2025, about 5M rows each.
+Drugs selected by truncated product-name stems (list in <FILE WITH THE STEM LIST>).
+National total rows (State == 'XX') dropped so states aren't double counted.
+Each class is summed by quarter and indexed to 2019Q4 = 100, so classes with very different volumes can be compared on one chart.
+Results
+Quarterly stimulant prescriptions
 
-However, two divergences still remain:
-1. 2020 Quarter 2: stimulants fell to 81 (2019Q4 = 100) while controls held near 100.
-  Consistent with Schedule II restrictions on refills and remote prescribing.
-2. 2023 Quarter 4 & onward: stimulants held near baseline while statins fell to ~90 and
-  SSRIs to ~97. Then, stimulant use was resilient to disenrollment.
+Stimulants vs. control drugs
 
-## Method
-- 8 annual SDUD files, ~5M rows each; filtered by truncated product-name stems.
-- National aggregate rows (State == 'XX') dropped.
-- CMS suppresses cells under 11 prescriptions: 223,214 of 534,517 rows.
-  Low-volume states are underrepresented.
-- Series indexed to 2019Q4 = 100 to compare across volume scales.
+Index values read from the chart above (2019Q4 = 100):
 
-## Limitations
-Counts are not enrollment-normalized; the control-drug design is a proxy for
-that adjustment, not a substitute. 2025 quarters may be incomplete.
+Quarter	Stimulants	SSRIs	Statins	What it shows
+2020Q2	81	100	97	Stimulants fall, controls don't
+2023Q1	123	117	107	All three peak together
+2025Q4	108	97	90	Stimulants stay up, controls fall
+1. The shared peak. All three classes climb from 2021 and peak in 2023Q1, at the end of the Medicaid continuous-enrollment period (March 2020 – March 2023), then fall during the unwinding. Drugs as unrelated as statins and stimulants moving together points to a common cause, and enrollment is the obvious one. Stimulants still peaked about 5 points above SSRIs and 16 above statins, so enrollment doesn't account for all of it.
 
-![Trend](figures/quarterly_trend.png)
-![Controls](figures/control_comparison.png)
+2. The 2020Q2 drop. Stimulants fell to 81 while SSRIs and statins barely moved. The timing matches COVID school closures and disrupted in-person care. Stimulants also dip in most third quarters (2018Q3, 2019Q3), which is consistent with children pausing medication over the summer, so school schedules are a plausible driver. The DEA telehealth waiver in March 2020 loosened remote prescribing, so it would push the other way and doesn't explain the drop.
+
+3. After the unwinding. From 2024 on, stimulants stayed between 100 and 109 while statins fell to about 90 and SSRIs to about 97. Stimulant volume held up as people left Medicaid. Possible reasons include the ongoing ADHD medication shortage changing what gets filled, growth in adult ADHD diagnoses, and which groups were disenrolled. I haven't tested any of these.
+
+Limitations
+Not normalized by enrollment. Using control drugs stands in for dividing by monthly enrollment. It doesn't replace it. That's the next step.
+Suppression. CMS hides any cell under 11 prescriptions: 223,214 of 534,517 filtered rows (42%). Small states and rarely prescribed drugs are undercounted, so state-level comparisons would be biased.
+Base quarter. Every number depends on 2019Q4 being a normal quarter. Stimulants are seasonal, so a different base would move the stimulant line relative to the controls.
+Recent data. CMS revises recent quarters, so 2025 values may change.
+Two controls. SSRIs and statins have their own trends (SSRI use rose during COVID). They are imperfect controls.
+Next steps
+Divide by monthly Medicaid enrollment from the CMS enrollment reports to get prescriptions per enrollee.
+Split by state to see whether the post-2024 gap comes from a few states.
+Remove seasonality before indexing.
