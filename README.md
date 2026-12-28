@@ -54,7 +54,7 @@ An earlier version matched full drug names (`ESCITALOPRAM`, `AMPHET`) against th
 
 ## Reproduce
 
-Open `adderall_trends.ipynb` in Colab (badge at the top of the notebook) and run all cells, or locally:
+[Open the notebook in Colab](https://colab.research.google.com/github/b9get/adderall-trends/blob/main/adderall_trends.ipynb) and run all cells, or locally:
 
 ```
 pip install -r requirements.txt
